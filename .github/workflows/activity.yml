@@ -1,0 +1,38 @@
+name: Refresh profile activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1,4'
+permissions:
+  contents: write
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark&color_snake=#d4e9ff&color_dots=#161b22,#203549,#345976,#648eb1,#a9c7ff
+            assets/snake-light.svg?palette=github-light&color_snake=#275c94&color_dots=#e1e8f0,#bed2ea,#83a9d3,#517fac,#275c94
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Generate public repository metrics and activate graphics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update.py
+      - name: Publish changed graphics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md assets profile-3d-contrib
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh profile activity'
+            git push
+          fi
