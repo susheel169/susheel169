@@ -30,7 +30,20 @@ Skillion and ScamShield were validated with a combined 293 backend and browser t
 ## 04 / Activity
 
 <!-- ACTIVITY_START -->
-Contribution graphics and public repository metrics will appear after the first successful activity workflow.
+**5** original public repositories · **0** repository stars
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
+  <img alt="Animated contribution calendar" src="assets/snake-light.svg" width="100%">
+</picture>
+
+<details>
+<summary>Explore the 3D contribution calendar</summary>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-view.svg">
+  <img alt="3D contribution calendar" src="profile-3d-contrib/profile-green.svg" width="100%">
+</picture>
+</details>
 <!-- ACTIVITY_END -->
 
 ---
